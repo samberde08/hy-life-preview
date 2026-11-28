@@ -13,11 +13,11 @@
 <meta name="description" content="HY LIFE is a creative growth studio in Dallas. Social management retainers, brand shoots and behind-the-scenes production for brands, creatives and founders.">
 <meta property="og:title" content="HY LIFE — Branding built to be followed.">
 <meta property="og:description" content="Creative growth studio. Dallas, TX · Worldwide.">
-<meta name="theme-color" content="#1e1915">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e1915'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f3efe6'%3EH%3Ctspan font-style='italic' fill='%23e0875c'%3EY%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0b0a'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f3efe6'%3EH%3Ctspan font-style='italic' fill='%23cdb98a'%3EY%3C/tspan%3E%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Syncopate:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Syncopate:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
 <script>
   /* First visit in a session gets the full intro; later loads get a short hero entrance. ?intro forces it. */
   (function () {
@@ -44,9 +44,9 @@
     --ink-2: #2a231e;
     --body: #463d36;
     --muted: #6b6057;
-    --accent: #b04f26;
-    --accent-dark: #e0875c;
-    --accent-hover: #ea9a72;
+    --accent: #8a7444;
+    --accent-dark: #cdb98a;
+    --accent-hover: #e2d2a8;
     --on-dark: #f3efe6;
     --on-dark-muted: #c9bfb3;
     --on-dark-faint: #9d9186;
@@ -345,7 +345,7 @@
   .choice { text-align: left; background: rgba(243,239,230,.05); border: 1px solid rgba(243,239,230,.14); border-radius: 12px; padding: 14px 16px 14px 46px; cursor: pointer; position: relative; color: var(--on-dark); font-size: 16px; line-height: 1.35; transition: border-color .2s, background .2s; }
   .choice::before { content: ""; position: absolute; left: 16px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(243,239,230,.45); transition: box-shadow .2s; }
   .choice:hover { border-color: rgba(243,239,230,.35); }
-  .choice[aria-checked="true"] { border-color: var(--accent-dark); background: rgba(224,135,92,.1); }
+  .choice[aria-checked="true"] { border-color: var(--accent-dark); background: rgba(205,185,138,.1); }
   .choice[aria-checked="true"]::before { box-shadow: inset 0 0 0 5px var(--accent-dark); }
   .answer { background: var(--ink-2); display: flex; flex-direction: column; justify-content: center; min-height: 340px; }
   .answer .empty { color: var(--on-dark-faint); font-size: 16px; display: grid; gap: 14px; justify-items: start; }
@@ -654,7 +654,7 @@
   .js .camp-sec .work .clip.in { opacity: 1; translate: 0 0; }
   .hero::after { background: linear-gradient(180deg, rgba(20,16,13,.55) 0%, rgba(20,16,13,.38) 38%, rgba(20,16,13,.86) 100%), linear-gradient(120deg, rgba(255,138,92,.28), rgba(247,168,255,.18), rgba(125,223,242,.22), rgba(255,209,102,.24)); background-size: auto, 300% 300%; animation: sheen 14s linear infinite alternate; }
   .camp-sec .camp { margin-top: 12px; }
-  .subnav a.on { background: linear-gradient(90deg, #ff8a5c, #ffd166); }
+  .subnav a.on { background: none; }
   @media (prefers-reduced-motion: reduce) { .camp-sec::before, .camp-sec::after, .camp-sec .head h2, .camp-sec .camp .main dd, .hero::after { animation: none !important; } .js .camp-sec .work .clip { opacity: 1; translate: 0 0; } }
   @media print { .js .camp-sec .work .clip { opacity: 1 !important; translate: 0 0 !important; } }
 
@@ -691,6 +691,64 @@
   .hero::after { background: linear-gradient(180deg, rgba(20,16,13,.6) 0%, rgba(20,16,13,.42) 38%, rgba(20,16,13,.86) 100%); animation: none; }
   .card, .about img, .inquiry, .finder { border-radius: 4px; }
   @media (max-width: 560px) { .camp .main dd, .camp-sec .camp .main dd { font-size: 20px; } .camp dd { font-size: 16px; } }
+  /* ---------- luxury pass: black, ivory, champagne; light wide caps + fine serif numerals ---------- */
+  :root { --ink: #0c0b0a; --ink-2: #151311; --cream: #f6f3ed; --sand: #efeae1; --card: #fbf9f5; --line: #e0d9cb; --body: #3d3832; --muted: #6f675d;
+    --accent: #8a7444; --accent-dark: #cdb98a; --accent-hover: #e2d2a8; --on-dark: #f4efe6; --on-dark-muted: #bdb5a8; --on-dark-faint: #8e877c; --dark-line: rgba(205,185,138,.22);
+    --num: "Cormorant Garamond", "Times New Roman", serif; }
+  body { font-weight: 400; letter-spacing: .005em; }
+  h1, h2, h3, h4, .brand, .wordmark, .next-page b { font-weight: 400; }
+  h2 { font-size: clamp(18px, 2.5vw, 31px); line-height: 1.35; letter-spacing: .16em; }
+  h3 { font-size: 12.5px; letter-spacing: .2em; line-height: 1.5; }
+  .wordmark, .wordmark i { font-weight: 400; letter-spacing: .12em; }
+  .wordmark { font-size: clamp(30px, 9.4vw, 124px); }
+  .brand { font-weight: 400; letter-spacing: .28em; font-size: 13px; }
+  .close h2 { font-weight: 400; font-size: clamp(20px, 3.4vw, 44px); letter-spacing: .14em; line-height: 1.3; }
+  .next-page b { font-weight: 400; letter-spacing: .18em; font-size: clamp(18px, 2.8vw, 32px); }
+  .sig h4, .inquiry h3 { font-weight: 400; letter-spacing: .18em; font-size: 13px; }
+  .lede-lg { font: italic 400 clamp(22px, 2.8vw, 34px)/1.25 var(--num); letter-spacing: .01em; }
+  .callout { font: italic 400 clamp(22px, 2.6vw, 30px)/1.35 var(--num); }
+  .about p { font-size: 18px; }
+  .eyebrow, .tag, .clip .label, .next-page small { font-weight: 500; letter-spacing: .32em; font-size: 11px; }
+  .camp-sec .eyebrow, .camp-sec .clip .label, .dark .eyebrow, .banner .eyebrow, .tag { color: var(--accent-dark); }
+  .stat b, .glance b, .camp dd, .camp .main dd, .camp-sec .camp .main dd, .results dd { font-family: var(--num); font-weight: 400; letter-spacing: 0; }
+  .stat b { font-size: clamp(46px, 6vw, 76px); color: var(--accent-dark); }
+  .glance b { font-size: 30px; margin-bottom: 2px; color: var(--accent-dark); }
+  .camp dd { font-size: clamp(24px, 2.6vw, 32px); color: var(--on-dark); }
+  .camp .main dd, .camp-sec .camp .main dd { font-size: clamp(34px, 3.8vw, 48px); background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--accent-dark); animation: none; }
+  .results dd, .results div:nth-child(even) dd { font-size: clamp(34px, 4vw, 52px); color: var(--accent-dark); }
+  .results dt, .camp dt { letter-spacing: .2em; text-transform: uppercase; font-size: 10.5px; color: var(--on-dark-faint); }
+  .results { border-color: var(--dark-line); }
+  .num, .timeline .num { font: italic 400 22px/1 var(--num); letter-spacing: 0; color: var(--accent); }
+  .dark .num { color: var(--accent-dark); }
+  .btn { border-radius: 0; background: transparent; color: var(--on-dark); box-shadow: inset 0 0 0 1px var(--accent-dark); font-weight: 500; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; padding: 15px 22px; }
+  .btn:hover { background: var(--accent-dark); color: var(--ink); }
+  .btn.sm { padding: 11px 16px; font-size: 11px; }
+  .btn.ghost { box-shadow: inset 0 0 0 1px rgba(244,239,230,.4); }
+  .btn.ghost:hover { background: var(--on-dark); color: var(--ink); }
+  .site-header { background: rgba(12,11,10,.9); border-bottom-color: var(--dark-line); }
+  .subnav, .tabbar { background: rgba(12,11,10,.95); border-color: var(--dark-line); }
+  .links a, .subnav a { letter-spacing: .08em; font-size: 12.5px; text-transform: uppercase; border-radius: 0; }
+  .links a.on { background: none; color: var(--accent-dark); }
+  .subnav a.on { background: none; color: var(--accent-dark); box-shadow: inset 0 -1px 0 var(--accent-dark); }
+  .tabbar a.on { color: var(--accent-dark); }
+  .progress span { background: var(--accent-dark); }
+  .card, .about img, .inquiry, .clip .frame, .camp-sec .clip .frame, .field input, .field select, .field textarea, .copy, .about figcaption, .clip .play { border-radius: 0; }
+  .card { border-color: var(--line); background: var(--card); }
+  .clip .play { background: rgba(12,11,10,.7); letter-spacing: .12em; text-transform: uppercase; font-size: 10.5px; padding: 8px 12px 8px 10px; }
+  .camp-sec .clip .frame:hover .play, .camp-sec .clip .frame:focus-visible .play { background: var(--accent-dark); color: var(--ink); }
+  .camp-sec .clip .frame:hover, .camp-sec .clip .frame:focus-visible { transform: translateY(-6px); box-shadow: 0 22px 40px -18px rgba(0,0,0,.85), 0 0 0 1px var(--accent-dark); }
+  .clip .desc { font-size: 14.5px; line-height: 1.5; }
+  .clip .nums { font-size: 12px; letter-spacing: .04em; }
+  .camp-sec::before, .camp-sec::after { opacity: .07; }
+  .camp-sec { border-top-color: var(--dark-line); }
+  .camp-sec .camp > div { border-left-color: var(--dark-line); }
+  .hero::after { background: linear-gradient(180deg, rgba(8,7,6,.66) 0%, rgba(8,7,6,.5) 40%, rgba(8,7,6,.9) 100%); }
+  .hero .foot { border-top-color: var(--dark-line); }
+  .intro-rule { background: var(--accent-dark); }
+  section { padding-block: clamp(64px, 8vw, 116px); }
+  .contacts, .contacts li { border-color: var(--dark-line); }
+  .textlink { font-weight: 500; }
+  @media (max-width: 560px) { .camp .main dd, .camp-sec .camp .main dd { font-size: 30px; } .camp dd { font-size: 24px; } .camp dt { font-size: 9px; letter-spacing: .14em; } h2 { letter-spacing: .12em; } }
 </style>
 </head>
 <body>
@@ -900,7 +958,7 @@
 <div class="page" id="work" hidden>
 <nav class="subnav" aria-label="Work sections"><div class="wrap"><a href="#campaigns">Campaigns</a><a href="#hangar">Hangar Experience</a><a href="#saturdays">Studio Saturdays</a><a href="#concerts">Concert Series</a><a href="#sessions">Studio Sessions</a><a href="#vitruvian">Vitruvian Man</a><a href="#artsports">Art &amp; Sports</a><a href="#skyline">Summer on the Skyline</a><a href="#fair">Art &amp; Music Fair</a><a href="#www">Without White Walls</a><a href="#gallerynight">Gallery Night</a><a href="#garden">Garden Gallery</a><a href="#studio">Studio &amp; community</a></div></nav>
 <!-- Campaigns: overview -->
-<section class="dark camp-sec camp-top" id="campaigns" style="--c:#e8e2d6; --c2:#b4c4d4; padding-bottom:30px">
+<section class="dark camp-sec camp-top" id="campaigns" style="--c:#cdb98a; --c2:#efe7d6; padding-bottom:30px">
   <div class="wrap">
     <div class="head rv" style="margin-bottom:18px">
       <div><p class="eyebrow">Campaigns · 12 campaigns · 104 selected posts</p><h2>Selected work, campaign by campaign.</h2></div>
@@ -915,7 +973,7 @@
 </section>
 
 <!-- Campaign: hangar -->
-<section class="dark camp-sec" id="hangar" style="--c:#b4c4d4; --c2:#bcc7b4">
+<section class="dark camp-sec" id="hangar" style="--c:#cdb98a; --c2:#efe7d6">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Oct 22 – Nov 18 · 12 selected posts</p><h2><span class="squig">The Hangar Experience.</span></h2></div>
@@ -1016,7 +1074,7 @@
 </section>
 
 <!-- Campaign: saturdays -->
-<section class="dark camp-sec" id="saturdays" style="--c:#e8e2d6; --c2:#d8cfd6">
+<section class="dark camp-sec" id="saturdays" style="--c:#efe7d6; --c2:#cdb98a">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Sep 14 – Oct 16 · 10 selected posts</p><h2><span class="squig">Studio Saturdays and featured artists.</span></h2></div>
@@ -1099,7 +1157,7 @@
 </section>
 
 <!-- Campaign: concerts -->
-<section class="dark camp-sec" id="concerts" style="--c:#cdbfa8; --c2:#a9b8c6">
+<section class="dark camp-sec" id="concerts" style="--c:#cdb98a; --c2:#efe7d6">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Jun 9 – Oct 13 · 10 selected posts</p><h2><span class="squig">Art Studio Concert Series.</span></h2></div>
@@ -1179,7 +1237,7 @@
 </section>
 
 <!-- Campaign: sessions -->
-<section class="dark camp-sec" id="sessions" style="--c:#bcc7b4; --c2:#ded6c4">
+<section class="dark camp-sec" id="sessions" style="--c:#efe7d6; --c2:#cdb98a">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Aug 12 – Sep 3 · 3 selected posts</p><h2><span class="squig">Studio Sessions.</span></h2></div>
@@ -1216,7 +1274,7 @@
 </section>
 
 <!-- Campaign: vitruvian -->
-<section class="dark camp-sec" id="vitruvian" style="--c:#d8cfd6; --c2:#c4ccd4">
+<section class="dark camp-sec" id="vitruvian" style="--c:#cdb98a; --c2:#efe7d6">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Aug 4 – Aug 24 · 8 selected posts</p><h2><span class="squig">Vitruvian Man with Cure for Paranoia.</span></h2></div>
@@ -1285,7 +1343,7 @@
 </section>
 
 <!-- Campaign: artsports -->
-<section class="dark camp-sec" id="artsports" style="--c:#a9b8c6; --c2:#b4c4d4">
+<section class="dark camp-sec" id="artsports" style="--c:#efe7d6; --c2:#cdb98a">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Jul 9 – Jul 19 · 8 selected posts</p><h2><span class="squig">Art &amp; Sports.</span></h2></div>
@@ -1342,7 +1400,7 @@
 </section>
 
 <!-- Campaign: skyline -->
-<section class="dark camp-sec" id="skyline" style="--c:#ded6c4; --c2:#e8e2d6">
+<section class="dark camp-sec" id="skyline" style="--c:#cdb98a; --c2:#efe7d6">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Jun 2 – Jun 8 · 5 selected posts</p><h2><span class="squig">Summer on the Skyline.</span></h2></div>
@@ -1393,7 +1451,7 @@
 </section>
 
 <!-- Campaign: fair -->
-<section class="dark camp-sec" id="fair" style="--c:#c4ccd4; --c2:#cdbfa8">
+<section class="dark camp-sec" id="fair" style="--c:#efe7d6; --c2:#cdb98a">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">May 5 – May 22 · 8 selected posts</p><h2><span class="squig">Art &amp; Music Fair.</span></h2></div>
@@ -1453,7 +1511,7 @@
 </section>
 
 <!-- Campaign: www -->
-<section class="dark camp-sec" id="www" style="--c:#b4c4d4; --c2:#bcc7b4">
+<section class="dark camp-sec" id="www" style="--c:#cdb98a; --c2:#efe7d6">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Apr 3 – Apr 13 · 7 selected posts</p><h2><span class="squig">Without White Walls.</span></h2></div>
@@ -1512,7 +1570,7 @@
 </section>
 
 <!-- Campaign: gallerynight -->
-<section class="dark camp-sec" id="gallerynight" style="--c:#e8e2d6; --c2:#d8cfd6">
+<section class="dark camp-sec" id="gallerynight" style="--c:#efe7d6; --c2:#cdb98a">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Mar 25 – Mar 30 · 4 selected posts</p><h2><span class="squig">Gallery Night: Courtesy Of and Parkside Portraits.</span></h2></div>
@@ -1556,7 +1614,7 @@
 </section>
 
 <!-- Campaign: garden -->
-<section class="dark camp-sec" id="garden" style="--c:#cdbfa8; --c2:#a9b8c6">
+<section class="dark camp-sec" id="garden" style="--c:#cdb98a; --c2:#efe7d6">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Mar 7 – Mar 22 · 8 selected posts</p><h2><span class="squig">Garden Gallery.</span></h2></div>
@@ -1628,7 +1686,7 @@
 </section>
 
 <!-- Campaign: studio -->
-<section class="dark camp-sec" id="studio" style="--c:#bcc7b4; --c2:#ded6c4">
+<section class="dark camp-sec" id="studio" style="--c:#efe7d6; --c2:#cdb98a">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Feb 27 – Oct 19 · 21 selected posts</p><h2><span class="squig">Studio and community.</span></h2></div>
