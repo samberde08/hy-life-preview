@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e1915'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23f3efe6'%3EH%3Ctspan font-style='italic' fill='%23e0875c'%3EY%3C/tspan%3E%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Syncopate:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
 <script>
   /* First visit in a session gets the full intro; later loads get a short hero entrance. ?intro forces it. */
   (function () {
@@ -657,6 +657,40 @@
   .subnav a.on { background: linear-gradient(90deg, #ff8a5c, #ffd166); }
   @media (prefers-reduced-motion: reduce) { .camp-sec::before, .camp-sec::after, .camp-sec .head h2, .camp-sec .camp .main dd, .hero::after { animation: none !important; } .js .camp-sec .work .clip { opacity: 1; translate: 0 0; } }
   @media print { .js .camp-sec .work .clip { opacity: 1 !important; translate: 0 0 !important; } }
+
+  /* ---------- clean pass: wide caps display type, neutral palette ---------- */
+  :root { --serif: "Syncopate", "Helvetica Neue", Arial, sans-serif; --accent: #5d6b7a; --accent-dark: #e8e2d6; --accent-hover: #ffffff; --cream: #f4f2ee; --sand: #ebe8e2; --card: #fbfaf7; --line: #dedad2; }
+  h1, h2, h3, h4, .brand, .wordmark, .next-page b { text-transform: uppercase; font-style: normal; }
+  h2 { font-weight: 700; font-size: clamp(20px, 2.9vw, 36px); line-height: 1.22; letter-spacing: .03em; }
+  h2 em, h2 i, .wordmark i, .brand i, .close h2 i { font-style: normal; }
+  h3 { font-weight: 700; font-size: 14px; line-height: 1.35; letter-spacing: .08em; }
+  .wordmark { font-weight: 700; font-size: clamp(38px, 11.4vw, 150px); line-height: 1; letter-spacing: .02em; }
+  .wordmark i { font-weight: 700; color: var(--on-dark); }
+  .brand { font-size: 14px; font-weight: 700; letter-spacing: .12em; }
+  .brand i { color: var(--on-dark); }
+  .close h2 { font-weight: 700; font-size: clamp(24px, 4.2vw, 54px); line-height: 1.15; letter-spacing: .03em; }
+  .sub h2 { font-size: clamp(18px, 2.6vw, 30px); }
+  .next-page b { font-weight: 700; font-size: clamp(20px, 3.2vw, 38px); letter-spacing: .04em; }
+  .num, .timeline .num { font-style: normal; font-weight: 700; font-size: 13px; letter-spacing: .1em; }
+  .sig h4 { font-size: 15px; font-weight: 700; letter-spacing: .08em; }
+  .inquiry h3 { font-size: 15px; font-weight: 700; line-height: 1.4; }
+  .callout { font: 500 clamp(19px, 2.2vw, 24px)/1.45 var(--sans); }
+  .stat b { font-weight: 700; font-size: clamp(26px, 3.6vw, 44px); letter-spacing: 0; }
+  .glance b { font-weight: 700; font-size: 17px; letter-spacing: .02em; margin-bottom: 8px; }
+  .camp dd { font-weight: 400; font-size: clamp(17px, 1.9vw, 22px); }
+  .camp .main dd, .camp-sec .camp .main dd { font-weight: 700; font-size: clamp(22px, 2.6vw, 32px); }
+  .results dd { font-weight: 700; font-size: clamp(20px, 2.5vw, 30px); }
+  .eyebrow, .tag, .clip .label { letter-spacing: .22em; }
+  .btn { background: var(--accent-dark); letter-spacing: .02em; }
+  .progress span { background: var(--on-dark); }
+  .subnav a.on { background: var(--accent-dark); color: var(--ink); }
+  .camp-sec::before, .camp-sec::after { opacity: .09; }
+  .camp-sec .clip .frame { --r: 0deg !important; border-radius: 6px; }
+  .camp-sec .clip .frame:hover, .camp-sec .clip .frame:focus-visible { transform: translateY(-6px); box-shadow: 0 16px 34px -14px rgba(0,0,0,.7), 0 0 0 1px var(--c); }
+  .camp-sec:not(.camp-top) .head h2 { background: none; padding-bottom: 0; animation: none; }
+  .hero::after { background: linear-gradient(180deg, rgba(20,16,13,.6) 0%, rgba(20,16,13,.42) 38%, rgba(20,16,13,.86) 100%); animation: none; }
+  .card, .about img, .inquiry, .finder { border-radius: 4px; }
+  @media (max-width: 560px) { .camp .main dd, .camp-sec .camp .main dd { font-size: 20px; } .camp dd { font-size: 16px; } }
 </style>
 </head>
 <body>
@@ -866,7 +900,7 @@
 <div class="page" id="work" hidden>
 <nav class="subnav" aria-label="Work sections"><div class="wrap"><a href="#campaigns">Campaigns</a><a href="#hangar">Hangar Experience</a><a href="#saturdays">Studio Saturdays</a><a href="#concerts">Concert Series</a><a href="#sessions">Studio Sessions</a><a href="#vitruvian">Vitruvian Man</a><a href="#artsports">Art &amp; Sports</a><a href="#skyline">Summer on the Skyline</a><a href="#fair">Art &amp; Music Fair</a><a href="#www">Without White Walls</a><a href="#gallerynight">Gallery Night</a><a href="#garden">Garden Gallery</a><a href="#studio">Studio &amp; community</a></div></nav>
 <!-- Campaigns: overview -->
-<section class="dark camp-sec camp-top" id="campaigns" style="--c:#ff8a5c; --c2:#f7a8ff; padding-bottom:30px">
+<section class="dark camp-sec camp-top" id="campaigns" style="--c:#e8e2d6; --c2:#b4c4d4; padding-bottom:30px">
   <div class="wrap">
     <div class="head rv" style="margin-bottom:18px">
       <div><p class="eyebrow">Campaigns · 12 campaigns · 104 selected posts</p><h2>Selected work, campaign by campaign.</h2></div>
@@ -881,7 +915,7 @@
 </section>
 
 <!-- Campaign: hangar -->
-<section class="dark camp-sec" id="hangar" style="--c:#ff8a5c; --c2:#c3f584">
+<section class="dark camp-sec" id="hangar" style="--c:#b4c4d4; --c2:#bcc7b4">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Oct 22 – Nov 18 · 12 selected posts</p><h2><span class="squig">The Hangar Experience.</span></h2></div>
@@ -982,7 +1016,7 @@
 </section>
 
 <!-- Campaign: saturdays -->
-<section class="dark camp-sec" id="saturdays" style="--c:#ffd166; --c2:#f7a8ff">
+<section class="dark camp-sec" id="saturdays" style="--c:#e8e2d6; --c2:#d8cfd6">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Sep 14 – Oct 16 · 10 selected posts</p><h2><span class="squig">Studio Saturdays and featured artists.</span></h2></div>
@@ -1065,7 +1099,7 @@
 </section>
 
 <!-- Campaign: concerts -->
-<section class="dark camp-sec" id="concerts" style="--c:#7bdff2; --c2:#9db4ff">
+<section class="dark camp-sec" id="concerts" style="--c:#cdbfa8; --c2:#a9b8c6">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Jun 9 – Oct 13 · 10 selected posts</p><h2><span class="squig">Art Studio Concert Series.</span></h2></div>
@@ -1145,7 +1179,7 @@
 </section>
 
 <!-- Campaign: sessions -->
-<section class="dark camp-sec" id="sessions" style="--c:#c3f584; --c2:#ff9ecb">
+<section class="dark camp-sec" id="sessions" style="--c:#bcc7b4; --c2:#ded6c4">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Aug 12 – Sep 3 · 3 selected posts</p><h2><span class="squig">Studio Sessions.</span></h2></div>
@@ -1182,7 +1216,7 @@
 </section>
 
 <!-- Campaign: vitruvian -->
-<section class="dark camp-sec" id="vitruvian" style="--c:#f7a8ff; --c2:#8ff0c9">
+<section class="dark camp-sec" id="vitruvian" style="--c:#d8cfd6; --c2:#c4ccd4">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Aug 4 – Aug 24 · 8 selected posts</p><h2><span class="squig">Vitruvian Man with Cure for Paranoia.</span></h2></div>
@@ -1251,7 +1285,7 @@
 </section>
 
 <!-- Campaign: artsports -->
-<section class="dark camp-sec" id="artsports" style="--c:#9db4ff; --c2:#ffb86b">
+<section class="dark camp-sec" id="artsports" style="--c:#a9b8c6; --c2:#b4c4d4">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Jul 9 – Jul 19 · 8 selected posts</p><h2><span class="squig">Art &amp; Sports.</span></h2></div>
@@ -1308,7 +1342,7 @@
 </section>
 
 <!-- Campaign: skyline -->
-<section class="dark camp-sec" id="skyline" style="--c:#ff9ecb; --c2:#b9a7ff">
+<section class="dark camp-sec" id="skyline" style="--c:#ded6c4; --c2:#e8e2d6">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Jun 2 – Jun 8 · 5 selected posts</p><h2><span class="squig">Summer on the Skyline.</span></h2></div>
@@ -1359,7 +1393,7 @@
 </section>
 
 <!-- Campaign: fair -->
-<section class="dark camp-sec" id="fair" style="--c:#8ff0c9; --c2:#7fe3ff">
+<section class="dark camp-sec" id="fair" style="--c:#c4ccd4; --c2:#cdbfa8">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">May 5 – May 22 · 8 selected posts</p><h2><span class="squig">Art &amp; Music Fair.</span></h2></div>
@@ -1419,7 +1453,7 @@
 </section>
 
 <!-- Campaign: www -->
-<section class="dark camp-sec" id="www" style="--c:#ffb86b; --c2:#ffe08a">
+<section class="dark camp-sec" id="www" style="--c:#b4c4d4; --c2:#bcc7b4">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Apr 3 – Apr 13 · 7 selected posts</p><h2><span class="squig">Without White Walls.</span></h2></div>
@@ -1478,7 +1512,7 @@
 </section>
 
 <!-- Campaign: gallerynight -->
-<section class="dark camp-sec" id="gallerynight" style="--c:#b9a7ff; --c2:#ff8a5c">
+<section class="dark camp-sec" id="gallerynight" style="--c:#e8e2d6; --c2:#d8cfd6">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Mar 25 – Mar 30 · 4 selected posts</p><h2><span class="squig">Gallery Night: Courtesy Of and Parkside Portraits.</span></h2></div>
@@ -1522,7 +1556,7 @@
 </section>
 
 <!-- Campaign: garden -->
-<section class="dark camp-sec" id="garden" style="--c:#7fe3ff; --c2:#ffd166">
+<section class="dark camp-sec" id="garden" style="--c:#cdbfa8; --c2:#a9b8c6">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Mar 7 – Mar 22 · 8 selected posts</p><h2><span class="squig">Garden Gallery.</span></h2></div>
@@ -1594,7 +1628,7 @@
 </section>
 
 <!-- Campaign: studio -->
-<section class="dark camp-sec" id="studio" style="--c:#ffe08a; --c2:#7bdff2">
+<section class="dark camp-sec" id="studio" style="--c:#bcc7b4; --c2:#ded6c4">
   <div class="wrap">
     <div class="head rv">
       <div><p class="eyebrow">Feb 27 – Oct 19 · 21 selected posts</p><h2><span class="squig">Studio and community.</span></h2></div>
