@@ -319,6 +319,7 @@
   .light .clip .label { color: var(--accent); }
   .light .clip .desc { color: var(--body); }
   .photo img { aspect-ratio: 4 / 5; border-radius: var(--radius); }
+  @media (min-width: 961px) { .work.five { grid-template-columns: repeat(5, 1fr); gap: 26px 16px; } .work { row-gap: 26px; } }
   @media (max-width: 960px) { .work { grid-template-columns: 1fr 1fr; gap: 26px 14px; } }
   @media (max-width: 760px) {
     .work { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
@@ -819,7 +820,7 @@
 </div>
 
 <div class="page" id="work" hidden>
-<nav class="subnav" aria-label="Work sections"><div class="wrap"><a href="#films">Films</a><a href="#captured">Photos</a></div></nav>
+<nav class="subnav" aria-label="Work sections"><div class="wrap"><a href="#films">Films</a><a href="#hangar">Nostalgia Airways</a><a href="#captured">Photos</a></div></nav>
 <!-- Work: films -->
 <section class="dark" id="films">
   <div class="wrap">
@@ -855,6 +856,95 @@
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Behind the scenes</span><span class="desc">Interview production for FAMBO Music</span></figcaption>
+      </figure>
+      <figure class="clip rv">
+        <button class="frame" type="button" data-i="4" aria-label="Play Studio film: Details make the art with sound">
+          <video class="auto" src="media/nn-details.mp4" poster="media/nn-details.jpg" muted loop playsinline preload="metadata"></video>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
+        </button>
+        <figcaption><span class="label">Studio film</span><span class="desc">Details make the art</span></figcaption>
+      </figure>
+      <figure class="clip rv d1">
+        <button class="frame" type="button" data-i="5" aria-label="Play Artist feature: Nick Sanders, Garden Gallery artist with sound">
+          <video class="auto" src="media/nn-nick.mp4" poster="media/nn-nick.jpg" muted loop playsinline preload="metadata"></video>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
+        </button>
+        <figcaption><span class="label">Artist feature</span><span class="desc">Nick Sanders, Garden Gallery artist</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Work: Nostalgia Airways -->
+<section class="dark" id="hangar" style="border-top:1px solid var(--dark-line)">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="eyebrow">Nostalgia Airways</p><h2>The Hangar Experience.</h2></div>
+      <p class="kicker">Launch content for <a class="textlink" href="https://www.instagram.com/nostalgiaairways/" target="_blank" rel="noopener">@nostalgiaairways</a>, from the first teaser to event night.</p>
+    </div>
+    <div class="work five">
+      <figure class="clip rv">
+        <button class="frame" type="button" data-i="6" aria-label="Play Guest voices: The Hangar Experience in one word with sound">
+          <video class="auto" src="media/ha-oneword.mp4" poster="media/ha-oneword.jpg" muted loop playsinline preload="metadata"></video>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
+        </button>
+        <figcaption><span class="label">Guest voices</span><span class="desc">The Hangar Experience in one word</span></figcaption>
+      </figure>
+      <figure class="clip rv d1">
+        <button class="frame" type="button" data-i="7" aria-label="Play Artist feature: Vault at The Hangar Experience with sound">
+          <video class="auto" src="media/ha-vault.mp4" poster="media/ha-vault.jpg" muted loop playsinline preload="metadata"></video>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
+        </button>
+        <figcaption><span class="label">Artist feature</span><span class="desc">Vault at The Hangar Experience</span></figcaption>
+      </figure>
+      <figure class="clip rv d2">
+        <button class="frame" type="button" data-i="8" aria-label="Play Arrival: All in the name of content with sound">
+          <video class="auto" src="media/ha-content.mp4" poster="media/ha-content.jpg" muted loop playsinline preload="metadata"></video>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
+        </button>
+        <figcaption><span class="label">Arrival</span><span class="desc">All in the name of content</span></figcaption>
+      </figure>
+      <figure class="clip rv d3">
+        <button class="frame" type="button" data-i="9" aria-label="Play Countdown: Now boarding first class with sound">
+          <video class="auto" src="media/ha-boarding.mp4" poster="media/ha-boarding.jpg" muted loop playsinline preload="metadata"></video>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
+        </button>
+        <figcaption><span class="label">Countdown</span><span class="desc">Now boarding first class</span></figcaption>
+      </figure>
+      <figure class="clip rv">
+        <button class="frame" type="button" data-i="10" aria-label="Play Teaser: All clues point to The Hangar Experience with sound">
+          <video class="auto" src="media/ha-clues.mp4" poster="media/ha-clues.jpg" muted loop playsinline preload="metadata"></video>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
+        </button>
+        <figcaption><span class="label">Teaser</span><span class="desc">All clues point to The Hangar Experience</span></figcaption>
+      </figure>
+      <figure class="clip rv d1">
+        <button class="frame" type="button" data-i="11" aria-label="Play Event night: Nostalgia Airways has landed with sound">
+          <video class="auto" src="media/ha-landed.mp4" poster="media/ha-landed.jpg" muted loop playsinline preload="metadata"></video>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
+        </button>
+        <figcaption><span class="label">Event night</span><span class="desc">Nostalgia Airways has landed</span></figcaption>
+      </figure>
+      <figure class="clip rv d2">
+        <button class="frame" type="button" data-i="12" aria-label="Play Final call: Final boarding call for Dallas with sound">
+          <video class="auto" src="media/ha-finalcall.mp4" poster="media/ha-finalcall.jpg" muted loop playsinline preload="metadata"></video>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
+        </button>
+        <figcaption><span class="label">Final call</span><span class="desc">Final boarding call for Dallas</span></figcaption>
+      </figure>
+      <figure class="clip rv d3">
+        <button class="frame" type="button" data-i="13" aria-label="Play Programming: Saturday morning inside The Hangar with sound">
+          <video class="auto" src="media/ha-saturday.mp4" poster="media/ha-saturday.jpg" muted loop playsinline preload="metadata"></video>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
+        </button>
+        <figcaption><span class="label">Programming</span><span class="desc">Saturday morning inside The Hangar</span></figcaption>
+      </figure>
+      <figure class="clip rv">
+        <button class="frame" type="button" data-i="14" aria-label="Play Announcement: Hangar experiences went global with sound">
+          <video class="auto" src="media/ha-global.mp4" poster="media/ha-global.jpg" muted loop playsinline preload="metadata"></video>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
+        </button>
+        <figcaption><span class="label">Announcement</span><span class="desc">Hangar experiences went global</span></figcaption>
       </figure>
     </div>
   </div>
@@ -1164,7 +1254,18 @@
     { src: 'media/work-cameron.mp4', label: 'Artist interview', desc: 'Editorial series for Nostalgia & Noise' },
     { src: 'media/work-artist.mp4', label: 'Artist spotlight', desc: 'Process film for a custom sneaker giveaway' },
     { src: 'media/work-dj.mp4', label: 'Event coverage', desc: 'Gallery night, captured live' },
-    { src: 'media/work-fambo.mp4', label: 'Behind the scenes', desc: 'Interview production for FAMBO Music' }
+    { src: 'media/work-fambo.mp4', label: 'Behind the scenes', desc: 'Interview production for FAMBO Music' },
+    { src: 'media/nn-details.mp4', label: 'Studio film', desc: 'Details make the art' },
+    { src: 'media/nn-nick.mp4', label: 'Artist feature', desc: 'Nick Sanders, Garden Gallery artist' },
+    { src: 'media/ha-oneword.mp4', label: 'Guest voices', desc: 'The Hangar Experience in one word' },
+    { src: 'media/ha-vault.mp4', label: 'Artist feature', desc: 'Vault at The Hangar Experience' },
+    { src: 'media/ha-content.mp4', label: 'Arrival', desc: 'All in the name of content' },
+    { src: 'media/ha-boarding.mp4', label: 'Countdown', desc: 'Now boarding first class' },
+    { src: 'media/ha-clues.mp4', label: 'Teaser', desc: 'All clues point to The Hangar Experience' },
+    { src: 'media/ha-landed.mp4', label: 'Event night', desc: 'Nostalgia Airways has landed' },
+    { src: 'media/ha-finalcall.mp4', label: 'Final call', desc: 'Final boarding call for Dallas' },
+    { src: 'media/ha-saturday.mp4', label: 'Programming', desc: 'Saturday morning inside The Hangar' },
+    { src: 'media/ha-global.mp4', label: 'Announcement', desc: 'Hangar experiences went global' }
   ];
   var dlg = $('#viewer'), player = $('video', dlg), cur = 0, opener = null;
   function load(i) {
