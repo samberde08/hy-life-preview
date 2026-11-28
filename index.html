@@ -621,6 +621,37 @@
     .work { grid-template-columns: repeat(4, 1fr); }
     a { text-decoration: none; }
   }
+
+  /* ---------- colour + motion pass ---------- */
+  @keyframes drift { 0% { transform: translate3d(-6%, -4%, 0) scale(1); } 50% { transform: translate3d(8%, 6%, 0) scale(1.15); } 100% { transform: translate3d(-6%, -4%, 0) scale(1); } }
+  @keyframes drift2 { 0% { transform: translate3d(6%, 8%, 0) scale(1.1); } 50% { transform: translate3d(-8%, -6%, 0) scale(.95); } 100% { transform: translate3d(6%, 8%, 0) scale(1.1); } }
+  @keyframes sheen { to { background-position: 200% 50%; } }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-6px) rotate(var(--r, 0deg)); } }
+  @keyframes wiggle { 0%, 100% { background-position-x: 0; } 50% { background-position-x: 24px; } }
+  .camp-sec { overflow: hidden; isolation: isolate; border-top: 1px solid var(--dark-line); }
+  .camp-sec::before, .camp-sec::after { content: ""; position: absolute; z-index: -1; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(90px); opacity: .17; pointer-events: none; will-change: transform; }
+  .camp-sec::before { left: -18vmax; top: -22vmax; background: radial-gradient(circle, var(--c), transparent 62%); animation: drift 22s ease-in-out infinite; }
+  .camp-sec::after { right: -22vmax; bottom: -26vmax; background: radial-gradient(circle, var(--c2), transparent 62%); animation: drift2 28s ease-in-out infinite; }
+  .camp-sec .eyebrow, .camp-sec .clip .label { color: var(--c); }
+  .camp-sec .camp .main dd { background: linear-gradient(90deg, var(--c), var(--c2), var(--c)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 6s linear infinite; font-weight: 400; }
+  .camp-sec .camp > div { border-left-color: color-mix(in srgb, var(--c) 35%, transparent); }
+  .camp-sec:not(.camp-top) .head h2 { display: inline-block; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='10' viewBox='0 0 48 10'%3E%3Cpath d='M0 5 Q6 0 12 5 T24 5 T36 5 T48 5' fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 100% / 48px 10px; padding-bottom: 18px; animation: wiggle 5s ease-in-out infinite; }
+  .camp-sec .clip .frame { border-radius: 18px; transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s; }
+  .camp-sec .clip:nth-child(odd) .frame { --r: -1.2deg; } .camp-sec .clip:nth-child(even) .frame { --r: 1.2deg; }
+  .camp-sec .clip:nth-child(3n) .frame { --r: .6deg; }
+  .camp-sec .clip .frame { transform: rotate(var(--r, 0deg)); }
+  .camp-sec .clip .frame:hover, .camp-sec .clip .frame:focus-visible { transform: translateY(-8px) rotate(0deg) scale(1.03); box-shadow: 0 18px 40px -12px color-mix(in srgb, var(--c) 70%, transparent), 0 0 0 2px var(--c); }
+  .camp-sec .clip .frame:hover .play, .camp-sec .clip .frame:focus-visible .play { background: var(--c); color: var(--ink); }
+  .clip.still .frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--ink-2); }
+  .clip.still .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .clip.still .play { font-size: 12px; padding: 7px 11px; }
+  .js .camp-sec .work .clip { opacity: 0; translate: 0 26px; transition: opacity .7s cubic-bezier(.16,1,.3,1), translate .7s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--n, 0) * 60ms); }
+  .js .camp-sec .work .clip.in { opacity: 1; translate: 0 0; }
+  .hero::after { background: linear-gradient(180deg, rgba(20,16,13,.55) 0%, rgba(20,16,13,.38) 38%, rgba(20,16,13,.86) 100%), linear-gradient(120deg, rgba(255,138,92,.28), rgba(247,168,255,.18), rgba(125,223,242,.22), rgba(255,209,102,.24)); background-size: auto, 300% 300%; animation: sheen 14s linear infinite alternate; }
+  .camp-sec .camp { margin-top: 12px; }
+  .subnav a.on { background: linear-gradient(90deg, #ff8a5c, #ffd166); }
+  @media (prefers-reduced-motion: reduce) { .camp-sec::before, .camp-sec::after, .camp-sec .head h2, .camp-sec .camp .main dd, .hero::after { animation: none !important; } .js .camp-sec .work .clip { opacity: 1; translate: 0 0; } }
+  @media print { .js .camp-sec .work .clip { opacity: 1 !important; translate: 0 0 !important; } }
 </style>
 </head>
 <body>
@@ -828,7 +859,7 @@
 </div>
 
 <div class="page" id="work" hidden>
-<nav class="subnav" aria-label="Work sections"><div class="wrap"><a href="#films">Films</a><a href="#campaigns">Campaigns</a><a href="#hangar">Hangar Experience</a><a href="#saturdays">Studio Saturdays</a><a href="#concerts">Concert Series</a><a href="#sessions">Studio Sessions</a><a href="#vitruvian">Vitruvian Man</a><a href="#artsports">Art &amp; Sports</a><a href="#skyline">Summer on the Skyline</a><a href="#fair">Art &amp; Music Fair</a><a href="#www">Without White Walls</a><a href="#gallerynight">Gallery Night</a><a href="#garden">Garden Gallery</a><a href="#studio">Studio &amp; community</a><a href="#captured">Photos</a></div></nav>
+<nav class="subnav" aria-label="Work sections"><div class="wrap"><a href="#films">Films</a><a href="#campaigns">Campaigns</a><a href="#hangar">Hangar Experience</a><a href="#saturdays">Studio Saturdays</a><a href="#concerts">Concert Series</a><a href="#sessions">Studio Sessions</a><a href="#vitruvian">Vitruvian Man</a><a href="#artsports">Art &amp; Sports</a><a href="#skyline">Summer on the Skyline</a><a href="#fair">Art &amp; Music Fair</a><a href="#www">Without White Walls</a><a href="#gallerynight">Gallery Night</a><a href="#garden">Garden Gallery</a><a href="#studio">Studio &amp; community</a></div></nav>
 <!-- Work: films -->
 <section class="dark" id="films">
   <div class="wrap">
@@ -870,14 +901,14 @@
 </section>
 
 <!-- Campaigns: overview -->
-<section class="dark" id="campaigns" style="border-top:1px solid var(--dark-line); padding-bottom:30px">
+<section class="dark camp-sec camp-top" id="campaigns" style="--c:#ff8a5c; --c2:#f7a8ff; padding-bottom:30px">
   <div class="wrap">
     <div class="head rv" style="margin-bottom:18px">
-      <div><p class="eyebrow">Campaigns · 12 campaigns · 80 posts</p><h2>Every campaign, with its numbers.</h2></div>
+      <div><p class="eyebrow">Campaigns · 12 campaigns · 104 posts</p><h2>Every campaign, with its numbers.</h2></div>
       <dl class="camp" aria-label="Totals across all campaigns">
-        <div class="main"><dt>Interactions</dt><dd>257,557</dd></div>
+        <div class="main"><dt>Interactions</dt><dd>258,065</dd></div>
         <div><dt>Views</dt><dd>256,291</dd></div>
-        <div><dt>Comments</dt><dd>1,266</dd></div>
+        <div><dt>Comments</dt><dd>1,774</dd></div>
       </dl>
     </div>
     <p class="note" style="margin:0; max-width:62em">Interactions = views + comments, as shown publicly on Instagram on Nov 28, 2026. Instagram shows view counts for reels only, so carousel posts count comments alone. Likes, shares, saves and reposts are private to the account and are not included.</p>
@@ -885,14 +916,14 @@
 </section>
 
 <!-- Campaign: hangar -->
-<section class="dark" id="hangar" style="border-top:1px solid var(--dark-line)">
+<section class="dark camp-sec" id="hangar" style="--c:#ff8a5c; --c2:#c3f584">
   <div class="wrap">
     <div class="head rv">
-      <div><p class="eyebrow">Oct 22 – Nov 18 · 9 posts</p><h2>The Hangar Experience.</h2></div>
+      <div><p class="eyebrow">Oct 22 – Nov 18 · 12 posts</p><h2><span class="squig">The Hangar Experience.</span></h2></div>
       <dl class="camp" aria-label="Campaign numbers">
-        <div class="main"><dt>Interactions</dt><dd>28,830</dd></div>
+        <div class="main"><dt>Interactions</dt><dd>28,940</dd></div>
         <div><dt>Views</dt><dd>28,677</dd></div>
-        <div><dt>Comments</dt><dd>153</dd></div>
+        <div><dt>Comments</dt><dd>263</dd></div>
       </dl>
     </div>
     <div class="work five">
@@ -917,42 +948,54 @@
         </button>
         <figcaption><span class="label">Oct 27</span><span class="desc">Now boarding first class</span><span class="nums">1,576 views · 9 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d3">
+      <figure class="clip still rv d3">
+        <div class="frame"><img src="media/ph-dfgg1hdglpx.jpg" alt="The vibe for The Hangar Experience on November 14" loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Oct 29</span><span class="desc">The vibe for The Hangar Experience on November 14</span><span class="nums">9 comments</span></figcaption>
+      </figure>
+      <figure class="clip rv d4">
         <button class="frame" type="button" data-i="7" aria-label="Play Saturday morning inside The Hangar with sound">
           <video class="auto" src="media/ha-saturday.mp4" poster="media/ha-saturday.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Nov 6</span><span class="desc">Saturday morning inside The Hangar</span><span class="nums">15 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d4">
+      <figure class="clip rv">
         <button class="frame" type="button" data-i="8" aria-label="Play All in the name of content with sound">
           <video class="auto" src="media/ha-content.mp4" poster="media/ha-content.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Nov 7</span><span class="desc">All in the name of content</span><span class="nums">8,159 views · 20 comments</span></figcaption>
       </figure>
-      <figure class="clip rv">
+      <figure class="clip rv d1">
         <button class="frame" type="button" data-i="9" aria-label="Play Vault at The Hangar Experience with sound">
           <video class="auto" src="media/ha-vault.mp4" poster="media/ha-vault.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Nov 9</span><span class="desc">Vault at The Hangar Experience</span><span class="nums">8,153 views · 25 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d1">
+      <figure class="clip still rv d2">
+        <div class="frame"><img src="media/ph-dfnmjxggjpc.jpg" alt="Here’s your travel itinerary for this weekend." loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Nov 11</span><span class="desc">Here’s your travel itinerary for this weekend.</span><span class="nums">77 comments</span></figcaption>
+      </figure>
+      <figure class="clip rv d3">
         <button class="frame" type="button" data-i="10" aria-label="Play Final boarding call for Dallas with sound">
           <video class="auto" src="media/ha-finalcall.mp4" poster="media/ha-finalcall.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Nov 14</span><span class="desc">Final boarding call for Dallas</span><span class="nums">12 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d2">
+      <figure class="clip rv d4">
         <button class="frame" type="button" data-i="11" aria-label="Play Nostalgia Airways has landed with sound">
           <video class="auto" src="media/ha-landed.mp4" poster="media/ha-landed.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Nov 16</span><span class="desc">Nostalgia Airways has landed</span><span class="nums">15 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d3">
+      <figure class="clip still rv">
+        <div class="frame"><img src="media/ph-df0fv05mvql.jpg" alt="Passengers &amp; Partners of @nostalgiaairways." loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Nov 16</span><span class="desc">Passengers &amp; Partners of @nostalgiaairways.</span><span class="nums">24 comments</span></figcaption>
+      </figure>
+      <figure class="clip rv d1">
         <button class="frame" type="button" data-i="12" aria-label="Play The Hangar Experience in one word with sound">
           <video class="auto" src="media/ha-oneword.mp4" poster="media/ha-oneword.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
@@ -964,14 +1007,14 @@
 </section>
 
 <!-- Campaign: saturdays -->
-<section class="dark" id="saturdays" style="border-top:1px solid var(--dark-line)">
+<section class="dark camp-sec" id="saturdays" style="--c:#ffd166; --c2:#f7a8ff">
   <div class="wrap">
     <div class="head rv">
-      <div><p class="eyebrow">Sep 14 – Oct 16 · 9 posts</p><h2>Studio Saturdays and featured artists.</h2></div>
+      <div><p class="eyebrow">Sep 14 – Oct 16 · 10 posts</p><h2><span class="squig">Studio Saturdays and featured artists.</span></h2></div>
       <dl class="camp" aria-label="Campaign numbers">
-        <div class="main"><dt>Interactions</dt><dd>1,838</dd></div>
+        <div class="main"><dt>Interactions</dt><dd>1,847</dd></div>
         <div><dt>Views</dt><dd>1,733</dd></div>
-        <div><dt>Comments</dt><dd>105</dd></div>
+        <div><dt>Comments</dt><dd>114</dd></div>
       </dl>
     </div>
     <div class="work five">
@@ -1003,35 +1046,39 @@
         </button>
         <figcaption><span class="label">Sep 23</span><span class="desc">Meet featured artist Tiara Unique Francois before September 26.</span><span class="nums">9 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d4">
+      <figure class="clip still rv d4">
+        <div class="frame"><img src="media/ph-ddut1ieit64.jpg" alt="Tomorrow’s Studio Saturday Artist lineup from 8-10pm at…" loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Sep 25</span><span class="desc">Tomorrow’s Studio Saturday Artist lineup from 8-10pm at…</span><span class="nums">9 comments</span></figcaption>
+      </figure>
+      <figure class="clip rv">
         <button class="frame" type="button" data-i="17" aria-label="Play Text your friends to meet you at @nostalgiastudio_us today! with sound">
           <video class="auto" src="media/ig-ddw269iar4.mp4" poster="media/ig-ddw269iar4.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Sep 26</span><span class="desc">Text your friends to meet you at @nostalgiastudio_us today!</span><span class="nums">2 comments</span></figcaption>
       </figure>
-      <figure class="clip rv">
+      <figure class="clip rv d1">
         <button class="frame" type="button" data-i="18" aria-label="Play September’s featured Artists on view this past Studio Saturday. with sound">
           <video class="auto" src="media/ig-dd4vbrab5xj.mp4" poster="media/ig-dd4vbrab5xj.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Sep 29</span><span class="desc">September’s featured Artists on view this past Studio Saturday.</span><span class="nums">1,733 views · 2 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d1">
+      <figure class="clip rv d2">
         <button class="frame" type="button" data-i="19" aria-label="Play Meet featured artist Justin Brown before this Saturday. with sound">
           <video class="auto" src="media/ig-deexnv2neya.mp4" poster="media/ig-deexnv2neya.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Oct 14</span><span class="desc">Meet featured artist Justin Brown before this Saturday.</span><span class="nums">14 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d2">
+      <figure class="clip rv d3">
         <button class="frame" type="button" data-i="20" aria-label="Play Meet featured artist William Kale before this Saturday. with sound">
           <video class="auto" src="media/ig-deh6eqscfk.mp4" poster="media/ig-deh6eqscfk.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Oct 15</span><span class="desc">Meet featured artist William Kale before this Saturday.</span><span class="nums">13 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d3">
+      <figure class="clip rv d4">
         <button class="frame" type="button" data-i="21" aria-label="Play Meet featured artist Adeline Woods before tomorrow. with sound">
           <video class="auto" src="media/ig-dekrrlmidbx.mp4" poster="media/ig-dekrrlmidbx.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
@@ -1043,67 +1090,75 @@
 </section>
 
 <!-- Campaign: concerts -->
-<section class="dark" id="concerts" style="border-top:1px solid var(--dark-line)">
+<section class="dark camp-sec" id="concerts" style="--c:#7bdff2; --c2:#9db4ff">
   <div class="wrap">
     <div class="head rv">
-      <div><p class="eyebrow">Jun 13 – Oct 13 · 8 posts</p><h2>Art Studio Concert Series.</h2></div>
+      <div><p class="eyebrow">Jun 9 – Oct 13 · 10 posts</p><h2><span class="squig">Art Studio Concert Series.</span></h2></div>
       <dl class="camp" aria-label="Campaign numbers">
-        <div class="main"><dt>Interactions</dt><dd>4,017</dd></div>
+        <div class="main"><dt>Interactions</dt><dd>4,055</dd></div>
         <div><dt>Views</dt><dd>3,916</dd></div>
-        <div><dt>Comments</dt><dd>101</dd></div>
+        <div><dt>Comments</dt><dd>139</dd></div>
       </dl>
     </div>
     <div class="work five">
-      <figure class="clip rv">
+      <figure class="clip still rv">
+        <div class="frame"><img src="media/ph-dzwg8twdzbn.jpg" alt="On June 17th @nostalgiastudio_us’s Art Studio Concert Series returns." loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Jun 9</span><span class="desc">On June 17th @nostalgiastudio_us’s Art Studio Concert Series returns.</span><span class="nums">19 comments</span></figcaption>
+      </figure>
+      <figure class="clip rv d1">
         <button class="frame" type="button" data-i="22" aria-label="Play Meet our Art Studio Concert artist, @rudeboyfinesse. with sound">
           <video class="auto" src="media/ig-dzitskcca2i.mp4" poster="media/ig-dzitskcca2i.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Jun 13</span><span class="desc">Meet our Art Studio Concert artist, @rudeboyfinesse.</span><span class="nums">11 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d1">
+      <figure class="clip rv d2">
         <button class="frame" type="button" data-i="23" aria-label="Play If you like these 5 artists, you’ll want to be at our Art Studio… with sound">
           <video class="auto" src="media/ig-dzqo9suiqm2.mp4" poster="media/ig-dzqo9suiqm2.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Jun 16</span><span class="desc">If you like these 5 artists, you’ll want to be at our Art Studio…</span><span class="nums">9 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d2">
+      <figure class="clip rv d3">
         <button class="frame" type="button" data-i="24" aria-label="Play Last night’s @nostalgiastudio_us Concert with @rudeboyfinesse. with sound">
           <video class="auto" src="media/ig-dzvb21zbdqn.mp4" poster="media/ig-dzvb21zbdqn.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Jun 18</span><span class="desc">Last night’s @nostalgiastudio_us Concert with @rudeboyfinesse.</span><span class="nums">3,916 views · 6 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d3">
+      <figure class="clip rv d4">
         <button class="frame" type="button" data-i="25" aria-label="Play Our Art Studio Concert Series is back this Saturday from 7–10pm with… with sound">
           <video class="auto" src="media/ig-dbehjiocbfk.mp4" poster="media/ig-dbehjiocbfk.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Jul 21</span><span class="desc">Our Art Studio Concert Series is back this Saturday from 7–10pm with…</span><span class="nums">20 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d4">
+      <figure class="clip still rv">
+        <div class="frame"><img src="media/ph-dbjr8b9ct9p.jpg" alt="Piece by piece." loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Jul 23</span><span class="desc">Piece by piece.</span><span class="nums">19 comments</span></figcaption>
+      </figure>
+      <figure class="clip rv d1">
         <button class="frame" type="button" data-i="26" aria-label="Play If you like these 5 artists, you’ll want to be at our Art Studio… with sound">
           <video class="auto" src="media/ig-dbmxhmeicag.mp4" poster="media/ig-dbmxhmeicag.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Jul 24</span><span class="desc">If you like these 5 artists, you’ll want to be at our Art Studio…</span><span class="nums">6 comments</span></figcaption>
       </figure>
-      <figure class="clip rv">
+      <figure class="clip rv d2">
         <button class="frame" type="button" data-i="27" aria-label="Play September at @nostalgiastudio_us. with sound">
           <video class="auto" src="media/ig-dcwyq9zcv2b.mp4" poster="media/ig-dcwyq9zcv2b.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Sep 1</span><span class="desc">September at @nostalgiastudio_us.</span><span class="nums">21 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d1">
+      <figure class="clip rv d3">
         <button class="frame" type="button" data-i="28" aria-label="Play Billy White is bringing his sound to @nostalgiastudio_us this Saturday. with sound">
           <video class="auto" src="media/ig-deaqz3gcabd.mp4" poster="media/ig-deaqz3gcabd.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Oct 12</span><span class="desc">Billy White is bringing his sound to @nostalgiastudio_us this Saturday.</span><span class="nums">20 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d2">
+      <figure class="clip rv d4">
         <button class="frame" type="button" data-i="29" aria-label="Play If you like these 5 artists, you’ll want to be at our Art Studio… with sound">
           <video class="auto" src="media/ig-decuyboidh2.mp4" poster="media/ig-decuyboidh2.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
@@ -1115,10 +1170,10 @@
 </section>
 
 <!-- Campaign: sessions -->
-<section class="dark" id="sessions" style="border-top:1px solid var(--dark-line)">
+<section class="dark camp-sec" id="sessions" style="--c:#c3f584; --c2:#ff9ecb">
   <div class="wrap">
     <div class="head rv">
-      <div><p class="eyebrow">Aug 12 – Sep 3 · 3 posts</p><h2>Studio Sessions.</h2></div>
+      <div><p class="eyebrow">Aug 12 – Sep 3 · 3 posts</p><h2><span class="squig">Studio Sessions.</span></h2></div>
       <dl class="camp" aria-label="Campaign numbers">
         <div class="main"><dt>Interactions</dt><dd>3,833</dd></div>
         <div><dt>Views</dt><dd>3,789</dd></div>
@@ -1152,14 +1207,14 @@
 </section>
 
 <!-- Campaign: vitruvian -->
-<section class="dark" id="vitruvian" style="border-top:1px solid var(--dark-line)">
+<section class="dark camp-sec" id="vitruvian" style="--c:#f7a8ff; --c2:#8ff0c9">
   <div class="wrap">
     <div class="head rv">
-      <div><p class="eyebrow">Aug 4 – Aug 24 · 7 posts</p><h2>Vitruvian Man with Cure for Paranoia.</h2></div>
+      <div><p class="eyebrow">Aug 4 – Aug 24 · 8 posts</p><h2><span class="squig">Vitruvian Man with Cure for Paranoia.</span></h2></div>
       <dl class="camp" aria-label="Campaign numbers">
-        <div class="main"><dt>Interactions</dt><dd>6,240</dd></div>
+        <div class="main"><dt>Interactions</dt><dd>6,252</dd></div>
         <div><dt>Views</dt><dd>6,125</dd></div>
-        <div><dt>Comments</dt><dd>115</dd></div>
+        <div><dt>Comments</dt><dd>127</dd></div>
       </dl>
     </div>
     <div class="work five">
@@ -1198,14 +1253,18 @@
         </button>
         <figcaption><span class="label">Aug 21</span><span class="desc">TONIGHT, Vitruvian Man comes full circle.</span><span class="nums">3 comments</span></figcaption>
       </figure>
-      <figure class="clip rv">
+      <figure class="clip still rv">
+        <div class="frame"><img src="media/ph-dcua6ycq0s.jpg" alt="From the gallery to the studio." loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Aug 21</span><span class="desc">From the gallery to the studio.</span><span class="nums">12 comments</span></figcaption>
+      </figure>
+      <figure class="clip rv d1">
         <button class="frame" type="button" data-i="38" aria-label="Play Cure for Paranoia’s Tiny Desk win didn’t happen overnight. with sound">
           <video class="auto" src="media/ig-dcwuje6cz0l.mp4" poster="media/ig-dcwuje6cz0l.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Aug 22</span><span class="desc">Cure for Paranoia’s Tiny Desk win didn’t happen overnight.</span><span class="nums">7 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d1">
+      <figure class="clip rv d2">
         <button class="frame" type="button" data-i="39" aria-label="Play Scenes &amp; views from the weekend at @nostalgiastudio_us. with sound">
           <video class="auto" src="media/ig-dcbzcvwjh8s.mp4" poster="media/ig-dcbzcvwjh8s.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
@@ -1217,30 +1276,50 @@
 </section>
 
 <!-- Campaign: artsports -->
-<section class="dark" id="artsports" style="border-top:1px solid var(--dark-line)">
+<section class="dark camp-sec" id="artsports" style="--c:#9db4ff; --c2:#ffb86b">
   <div class="wrap">
     <div class="head rv">
-      <div><p class="eyebrow">Jul 11 – Jul 19 · 3 posts</p><h2>Art &amp; Sports.</h2></div>
+      <div><p class="eyebrow">Jul 9 – Jul 19 · 8 posts</p><h2><span class="squig">Art &amp; Sports.</span></h2></div>
       <dl class="camp" aria-label="Campaign numbers">
-        <div class="main"><dt>Interactions</dt><dd>19,122</dd></div>
+        <div class="main"><dt>Interactions</dt><dd>19,336</dd></div>
         <div><dt>Views</dt><dd>19,085</dd></div>
-        <div><dt>Comments</dt><dd>37</dd></div>
+        <div><dt>Comments</dt><dd>251</dd></div>
       </dl>
     </div>
     <div class="work five">
-      <figure class="clip rv">
+      <figure class="clip still rv">
+        <div class="frame"><img src="media/ph-dallvymcafu.jpg" alt="Where Art &amp; Sports meet: Jeremy Biggers’ portrait of Dennis Rodman." loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Jul 9</span><span class="desc">Where Art &amp; Sports meet: Jeremy Biggers’ portrait of Dennis Rodman.</span><span class="nums">6 comments</span></figcaption>
+      </figure>
+      <figure class="clip rv d1">
         <button class="frame" type="button" data-i="40" aria-label="Play Thank you to everyone who joined us last night at @nostalgiastudio_us… with sound">
           <video class="auto" src="media/ig-daqmxn1jvdr.mp4" poster="media/ig-daqmxn1jvdr.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Jul 11</span><span class="desc">Thank you to everyone who joined us last night at @nostalgiastudio_us…</span><span class="nums">2,685 views · 3 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d1">
+      <figure class="clip still rv d2">
+        <div class="frame"><img src="media/ph-da3v19xivgf.jpg" alt="Meet Alexandria Williams, @alexandria.williamsss She is the Director of…" loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Jul 16</span><span class="desc">Meet Alexandria Williams, @alexandria.williamsss She is the Director of…</span><span class="nums">140 comments</span></figcaption>
+      </figure>
+      <figure class="clip still rv d3">
+        <div class="frame"><img src="media/ph-da3c0ddal.jpg" alt="Meet Tanoh “TK” Kpassagnon Super Bowl LIV champion, nine-year NFL…" loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Jul 17</span><span class="desc">Meet Tanoh “TK” Kpassagnon Super Bowl LIV champion, nine-year NFL…</span><span class="nums">12 comments</span></figcaption>
+      </figure>
+      <figure class="clip rv d4">
         <button class="frame" type="button" data-i="41" aria-label="Play What does an Artist have in common with an Athlete? with sound">
           <video class="auto" src="media/ig-da58ixniyr.mp4" poster="media/ig-da58ixniyr.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Jul 17</span><span class="desc">What does an Artist have in common with an Athlete?</span><span class="nums">20 comments</span></figcaption>
+      </figure>
+      <figure class="clip still rv">
+        <div class="frame"><img src="media/ph-da6jlksiakt.jpg" alt="Meet Hance Taplin @hancetaplin: designer, creative director, founder of…" loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Jul 17</span><span class="desc">Meet Hance Taplin @hancetaplin: designer, creative director, founder of…</span><span class="nums">38 comments</span></figcaption>
+      </figure>
+      <figure class="clip still rv d1">
+        <div class="frame"><img src="media/ph-da6wmidcxp4.jpg" alt="Meet MacKenzee “Golden” McDonald, @itsgoldenpiecee , Celebrity Athlete…" loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Jul 17</span><span class="desc">Meet MacKenzee “Golden” McDonald, @itsgoldenpiecee , Celebrity Athlete…</span><span class="nums">18 comments</span></figcaption>
       </figure>
       <figure class="clip rv d2">
         <button class="frame" type="button" data-i="42" aria-label="Play Last night at @catbirddallas, we explored the intersection of Art &amp;… with sound">
@@ -1254,10 +1333,10 @@
 </section>
 
 <!-- Campaign: skyline -->
-<section class="dark" id="skyline" style="border-top:1px solid var(--dark-line)">
+<section class="dark camp-sec" id="skyline" style="--c:#ff9ecb; --c2:#b9a7ff">
   <div class="wrap">
     <div class="head rv">
-      <div><p class="eyebrow">Jun 2 – Jun 8 · 5 posts</p><h2>Summer on the Skyline.</h2></div>
+      <div><p class="eyebrow">Jun 2 – Jun 8 · 5 posts</p><h2><span class="squig">Summer on the Skyline.</span></h2></div>
       <dl class="camp" aria-label="Campaign numbers">
         <div class="main"><dt>Interactions</dt><dd>17,365</dd></div>
         <div><dt>Views</dt><dd>17,323</dd></div>
@@ -1305,58 +1384,74 @@
 </section>
 
 <!-- Campaign: fair -->
-<section class="dark" id="fair" style="border-top:1px solid var(--dark-line)">
+<section class="dark camp-sec" id="fair" style="--c:#8ff0c9; --c2:#7fe3ff">
   <div class="wrap">
     <div class="head rv">
-      <div><p class="eyebrow">May 8 – May 14 · 4 posts</p><h2>Art &amp; Music Fair.</h2></div>
+      <div><p class="eyebrow">May 5 – May 22 · 8 posts</p><h2><span class="squig">Art &amp; Music Fair.</span></h2></div>
       <dl class="camp" aria-label="Campaign numbers">
-        <div class="main"><dt>Interactions</dt><dd>12,545</dd></div>
+        <div class="main"><dt>Interactions</dt><dd>12,574</dd></div>
         <div><dt>Views</dt><dd>12,453</dd></div>
-        <div><dt>Comments</dt><dd>92</dd></div>
+        <div><dt>Comments</dt><dd>121</dd></div>
       </dl>
     </div>
     <div class="work five">
-      <figure class="clip rv">
+      <figure class="clip still rv">
+        <div class="frame"><img src="media/ph-dx92yo3ibba.jpg" alt="Art reimagined in 20th century music videos." loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">May 5</span><span class="desc">Art reimagined in 20th century music videos.</span><span class="nums">14 comments</span></figcaption>
+      </figure>
+      <figure class="clip still rv d1">
+        <div class="frame"><img src="media/ph-dyabbh2iwbj.jpg" alt="Vendor Village applications are now open for our Art &amp; Music Fair, May…" loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">May 6</span><span class="desc">Vendor Village applications are now open for our Art &amp; Music Fair, May…</span><span class="nums">10 comments</span></figcaption>
+      </figure>
+      <figure class="clip rv d2">
         <button class="frame" type="button" data-i="48" aria-label="Play Meet GPL House Series with sound">
           <video class="auto" src="media/nn-gpl.mp4" poster="media/nn-gpl.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">May 8</span><span class="desc">Meet GPL House Series</span><span class="nums">6,484 views · 38 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d1">
+      <figure class="clip rv d3">
         <button class="frame" type="button" data-i="49" aria-label="Play Art &amp; Music came together last night at @nostalgiastudio_us session… with sound">
           <video class="auto" src="media/ig-dylgllzjrvl.mp4" poster="media/ig-dylgllzjrvl.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">May 10</span><span class="desc">Art &amp; Music came together last night at @nostalgiastudio_us session…</span><span class="nums">5,969 views · 21 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d2">
+      <figure class="clip rv d4">
         <button class="frame" type="button" data-i="50" aria-label="Play Can you get every question right in the comments? with sound">
           <video class="auto" src="media/ig-dypxs6airq2.mp4" poster="media/ig-dypxs6airq2.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">May 12</span><span class="desc">Can you get every question right in the comments?</span><span class="nums">19 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d3">
+      <figure class="clip rv">
         <button class="frame" type="button" data-i="51" aria-label="Play Meet our eight Art &amp; Music Fair community partners! with sound">
           <video class="auto" src="media/ig-dyvwmgait5t.mp4" poster="media/ig-dyvwmgait5t.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">May 14</span><span class="desc">Meet our eight Art &amp; Music Fair community partners!</span><span class="nums">14 comments</span></figcaption>
       </figure>
+      <figure class="clip still rv d1">
+        <div class="frame"><img src="media/ph-dynlqwgdtqt.jpg" alt="The artists behind Art &amp; Music Fair." loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">May 21</span><span class="desc">The artists behind Art &amp; Music Fair.</span><span class="nums">0 comments</span></figcaption>
+      </figure>
+      <figure class="clip still rv d2">
+        <div class="frame"><img src="media/ph-dypg2wzflyz.jpg" alt="See you tonight from 7-10pm at @fcbrewing." loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">May 22</span><span class="desc">See you tonight from 7-10pm at @fcbrewing.</span><span class="nums">5 comments</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
 <!-- Campaign: www -->
-<section class="dark" id="www" style="border-top:1px solid var(--dark-line)">
+<section class="dark camp-sec" id="www" style="--c:#ffb86b; --c2:#ffe08a">
   <div class="wrap">
     <div class="head rv">
-      <div><p class="eyebrow">Apr 3 – Apr 13 · 5 posts</p><h2>Without White Walls.</h2></div>
+      <div><p class="eyebrow">Apr 3 – Apr 13 · 7 posts</p><h2><span class="squig">Without White Walls.</span></h2></div>
       <dl class="camp" aria-label="Campaign numbers">
-        <div class="main"><dt>Interactions</dt><dd>62,494</dd></div>
+        <div class="main"><dt>Interactions</dt><dd>62,512</dd></div>
         <div><dt>Views</dt><dd>62,312</dd></div>
-        <div><dt>Comments</dt><dd>182</dd></div>
+        <div><dt>Comments</dt><dd>200</dd></div>
       </dl>
     </div>
     <div class="work five">
@@ -1388,7 +1483,15 @@
         </button>
         <figcaption><span class="label">Apr 7</span><span class="desc">Marta Suárez on finding balance</span><span class="nums">45,600 views · 39 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d4">
+      <figure class="clip still rv d4">
+        <div class="frame"><img src="media/ph-dw4yz4kaspj.jpg" alt="Meet Teeyum Bastani one of our featured Without White Walls artists." loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Apr 8</span><span class="desc">Meet Teeyum Bastani one of our featured Without White Walls artists.</span><span class="nums">13 comments</span></figcaption>
+      </figure>
+      <figure class="clip still rv">
+        <div class="frame"><img src="media/ph-dw7apmzddz9.jpg" alt="What tomorrow, April 10, looks like at @greenlightsocialdtx for Opening…" loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Apr 9</span><span class="desc">What tomorrow, April 10, looks like at @greenlightsocialdtx for Opening…</span><span class="nums">5 comments</span></figcaption>
+      </figure>
+      <figure class="clip rv d1">
         <button class="frame" type="button" data-i="56" aria-label="Play Recap of the third annual Without White Walls with sound">
           <video class="auto" src="media/nn-www-recap.mp4" poster="media/nn-www-recap.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
@@ -1400,10 +1503,10 @@
 </section>
 
 <!-- Campaign: gallerynight -->
-<section class="dark" id="gallerynight" style="border-top:1px solid var(--dark-line)">
+<section class="dark camp-sec" id="gallerynight" style="--c:#b9a7ff; --c2:#ff8a5c">
   <div class="wrap">
     <div class="head rv">
-      <div><p class="eyebrow">Mar 25 – Mar 30 · 4 posts</p><h2>Gallery Night: Courtesy Of and Parkside Portraits.</h2></div>
+      <div><p class="eyebrow">Mar 25 – Mar 30 · 4 posts</p><h2><span class="squig">Gallery Night: Courtesy Of and Parkside Portraits.</span></h2></div>
       <dl class="camp" aria-label="Campaign numbers">
         <div class="main"><dt>Interactions</dt><dd>11,701</dd></div>
         <div><dt>Views</dt><dd>11,635</dd></div>
@@ -1444,10 +1547,10 @@
 </section>
 
 <!-- Campaign: garden -->
-<section class="dark" id="garden" style="border-top:1px solid var(--dark-line)">
+<section class="dark camp-sec" id="garden" style="--c:#7fe3ff; --c2:#ffd166">
   <div class="wrap">
     <div class="head rv">
-      <div><p class="eyebrow">Mar 7 – Mar 22 · 8 posts</p><h2>Garden Gallery.</h2></div>
+      <div><p class="eyebrow">Mar 7 – Mar 22 · 8 posts</p><h2><span class="squig">Garden Gallery.</span></h2></div>
       <dl class="camp" aria-label="Campaign numbers">
         <div class="main"><dt>Interactions</dt><dd>48,536</dd></div>
         <div><dt>Views</dt><dd>48,451</dd></div>
@@ -1516,14 +1619,14 @@
 </section>
 
 <!-- Campaign: studio -->
-<section class="dark" id="studio" style="border-top:1px solid var(--dark-line)">
+<section class="dark camp-sec" id="studio" style="--c:#ffe08a; --c2:#7bdff2">
   <div class="wrap">
     <div class="head rv">
-      <div><p class="eyebrow">Feb 27 – Oct 19 · 15 posts</p><h2>Studio and community.</h2></div>
+      <div><p class="eyebrow">Feb 27 – Oct 19 · 21 posts</p><h2><span class="squig">Studio and community.</span></h2></div>
       <dl class="camp" aria-label="Campaign numbers">
-        <div class="main"><dt>Interactions</dt><dd>41,036</dd></div>
+        <div class="main"><dt>Interactions</dt><dd>41,114</dd></div>
         <div><dt>Views</dt><dd>40,792</dd></div>
-        <div><dt>Comments</dt><dd>244</dd></div>
+        <div><dt>Comments</dt><dd>322</dd></div>
       </dl>
     </div>
     <div class="work five">
@@ -1541,110 +1644,121 @@
         </button>
         <figcaption><span class="label">Mar 9</span><span class="desc">This could be your new studio in Dallas</span><span class="nums">3,557 views · 0 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d2">
+      <figure class="clip still rv d2">
+        <div class="frame"><img src="media/ph-dxmva9xdekt.jpg" alt="Nosheen Iqbal for our collaboration with @knoxstreetdallas’s “Go Green”…" loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Apr 16</span><span class="desc">Nosheen Iqbal for our collaboration with @knoxstreetdallas’s “Go Green”…</span><span class="nums">18 comments</span></figcaption>
+      </figure>
+      <figure class="clip rv d3">
         <button class="frame" type="button" data-i="71" aria-label="Play Art, culture and sustainability at Rivian with sound">
           <video class="auto" src="media/nn-rivian.mp4" poster="media/nn-rivian.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Apr 17</span><span class="desc">Art, culture and sustainability at Rivian</span><span class="nums">5,506 views · 7 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d3">
+      <figure class="clip rv d4">
         <button class="frame" type="button" data-i="72" aria-label="Play Sip, style and shop with Second Rodeo Collective with sound">
           <video class="auto" src="media/nn-rodeo.mp4" poster="media/nn-rodeo.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Apr 20</span><span class="desc">Sip, style and shop with Second Rodeo Collective</span><span class="nums">4,125 views · 11 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d4">
+      <figure class="clip rv">
         <button class="frame" type="button" data-i="73" aria-label="Play Earth, our shared space to create, gather and grow with sound">
           <video class="auto" src="media/nn-earth.mp4" poster="media/nn-earth.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Apr 23</span><span class="desc">Earth, our shared space to create, gather and grow</span><span class="nums">2,805 views · 4 comments</span></figcaption>
       </figure>
-      <figure class="clip rv">
+      <figure class="clip rv d1">
         <button class="frame" type="button" data-i="74" aria-label="Play Teeyum Bastani, founder of STANII with sound">
           <video class="auto" src="media/nn-stanii.mp4" poster="media/nn-stanii.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Apr 24</span><span class="desc">Teeyum Bastani, founder of STANII</span><span class="nums">7,997 views · 44 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d1">
+      <figure class="clip still rv d2">
+        <div class="frame"><img src="media/ph-dxmptxoivkv.jpg" alt="What happens when the worlds of fine art, fashion, and sustainability…" loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Apr 26</span><span class="desc">What happens when the worlds of fine art, fashion, and sustainability…</span><span class="nums">3 comments</span></figcaption>
+      </figure>
+      <figure class="clip rv d3">
         <button class="frame" type="button" data-i="75" aria-label="Play Local brands, clothing swaps and community with sound">
           <video class="auto" src="media/nn-reset.mp4" poster="media/nn-reset.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Apr 26</span><span class="desc">Local brands, clothing swaps and community</span><span class="nums">4,030 views · 9 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d2">
+      <figure class="clip rv d4">
         <button class="frame" type="button" data-i="76" aria-label="Play Some of our favorites from @theotherartfair this past weekend. with sound">
           <video class="auto" src="media/ig-dyqmhwjicwh.mp4" poster="media/ig-dyqmhwjicwh.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">May 12</span><span class="desc">Some of our favorites from @theotherartfair this past weekend.</span><span class="nums">9 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d3">
+      <figure class="clip still rv">
+        <div class="frame"><img src="media/ph-dzylsq1ibbs.jpg" alt="_______ lives here." loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Jun 9</span><span class="desc">_______ lives here.</span><span class="nums">6 comments</span></figcaption>
+      </figure>
+      <figure class="clip rv d1">
         <button class="frame" type="button" data-i="77" aria-label="Play Ahead of Molly Dickson’s augmented reality activation this Thursday, we… with sound">
           <video class="auto" src="media/ig-dzsxqfirun.mp4" poster="media/ig-dzsxqfirun.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Jun 17</span><span class="desc">Ahead of Molly Dickson’s augmented reality activation this Thursday, we…</span><span class="nums">16 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d4">
+      <figure class="clip rv d2">
         <button class="frame" type="button" data-i="78" aria-label="Play Scenes from @savemolly’s interactive AR pop-up last night inside… with sound">
           <video class="auto" src="media/ig-dzyi5jzlt.mp4" poster="media/ig-dzyi5jzlt.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Jun 19</span><span class="desc">Scenes from @savemolly’s interactive AR pop-up last night inside…</span><span class="nums">4,696 views · 11 comments</span></figcaption>
       </figure>
-      <figure class="clip rv">
+      <figure class="clip still rv d3">
+        <div class="frame"><img src="media/ph-dabjw2iixxp.jpg" alt="Creative Players of the World: Japan" loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Jun 25</span><span class="desc">Creative Players of the World: Japan</span><span class="nums">2 comments</span></figcaption>
+      </figure>
+      <figure class="clip still rv d4">
+        <div class="frame"><img src="media/ph-dauc6mjay.jpg" alt="BREAKING NEWS" loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Jul 3</span><span class="desc">BREAKING NEWS</span><span class="nums">11 comments</span></figcaption>
+      </figure>
+      <figure class="clip still rv">
+        <div class="frame"><img src="media/ph-da0nta4cznj.jpg" alt="The @nostalgiastudio_us is Yours: This Saturday, @dilsetx brings South…" loading="lazy"><span class="play" aria-hidden="true">Photo post</span></div>
+        <figcaption><span class="label">Jul 15</span><span class="desc">The @nostalgiastudio_us is Yours: This Saturday, @dilsetx brings South…</span><span class="nums">38 comments</span></figcaption>
+      </figure>
+      <figure class="clip rv d1">
         <button class="frame" type="button" data-i="79" aria-label="Play The spot you keep coming back to, the room you bring your people to. with sound">
           <video class="auto" src="media/ig-dbwizixiaju.mp4" poster="media/ig-dbwizixiaju.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Jul 28</span><span class="desc">The spot you keep coming back to, the room you bring your people to.</span><span class="nums">23 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d1">
+      <figure class="clip rv d2">
         <button class="frame" type="button" data-i="80" aria-label="Play Tomorrow night, we come together &amp; paint inside @nostalgiastudio_us. with sound">
           <video class="auto" src="media/ig-dbqpqlsnjvq.mp4" poster="media/ig-dbqpqlsnjvq.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Aug 5</span><span class="desc">Tomorrow night, we come together &amp; paint inside @nostalgiastudio_us.</span><span class="nums">2 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d2">
+      <figure class="clip rv d3">
         <button class="frame" type="button" data-i="81" aria-label="Play You probably already know our Co-founder, RaSun Kazadi, but his… with sound">
           <video class="auto" src="media/ig-db5pnpndke.mp4" poster="media/ig-db5pnpndke.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Aug 11</span><span class="desc">You probably already know our Co-founder, RaSun Kazadi, but his…</span><span class="nums">90 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d3">
+      <figure class="clip rv d4">
         <button class="frame" type="button" data-i="82" aria-label="Play September at @nostalgiastudio_us. with sound">
           <video class="auto" src="media/ig-dd7dxxctiqn.mp4" poster="media/ig-dd7dxxctiqn.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Sep 30</span><span class="desc">September at @nostalgiastudio_us.</span><span class="nums">3,014 views · 7 comments</span></figcaption>
       </figure>
-      <figure class="clip rv d4">
+      <figure class="clip rv">
         <button class="frame" type="button" data-i="83" aria-label="Play Moments from @nostalgiastudio_us this weekend. with sound">
           <video class="auto" src="media/ig-derrvorj5p.mp4" poster="media/ig-derrvorj5p.jpg" muted loop playsinline preload="none"></video>
           <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Watch<span class="long"> with sound</span></span>
         </button>
         <figcaption><span class="label">Oct 19</span><span class="desc">Moments from @nostalgiastudio_us this weekend.</span><span class="nums">3,591 views · 6 comments</span></figcaption>
       </figure>
-    </div>
-  </div>
-</section>
-
-<!-- Work: stills -->
-<section class="light" id="captured">
-  <div class="wrap">
-    <div class="head rv"><div><p class="eyebrow">Selected work</p><h2>Captured by HY LIFE.</h2></div></div>
-    <div class="work">
-      <figure class="clip photo rv"><img src="media/photo-1.jpg" alt="Epic West tequila cocktail cans styled on location" loading="lazy"><figcaption><span class="label">Product shoot</span><span class="desc">Any product, styled on location</span></figcaption></figure>
-      <figure class="clip photo rv d1"><img src="media/photo-2.jpg" alt="Artist painting a model's body at a rooftop event" loading="lazy"><figcaption><span class="label">Brand activation</span><span class="desc">Live body art at a rooftop event</span></figcaption></figure>
-      <figure class="clip photo rv d2"><img src="media/photo-3.jpg" alt="Two guests posing at a night event, shot on film with flash" loading="lazy"><figcaption><span class="label">Event night</span><span class="desc">Shot on film with flash</span></figcaption></figure>
-      <figure class="clip photo rv d3"><img src="media/photo-4.jpg" alt="Portrait of a man in a Never a Doubt cap" loading="lazy"><figcaption><span class="label">Lifestyle portrait</span><span class="desc">Product in the real world</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -2064,6 +2178,16 @@
     var dx = e.changedTouches[0].clientX - tx; tx = null;
     if (Math.abs(dx) > 50) load(cur + (dx < 0 ? 1 : -1));
   }, { passive: true });
+})();
+</script>
+<script>
+(function () {
+  var clips = [].slice.call(document.querySelectorAll('.camp-sec .work .clip'));
+  clips.forEach(function (c) { var i = [].indexOf.call(c.parentNode.children, c); c.style.setProperty('--n', i % 5); });
+  if (!('IntersectionObserver' in window)) { clips.forEach(function (c) { c.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+  clips.forEach(function (c) { io.observe(c); });
+  setTimeout(function () { clips.forEach(function (c) { var r = c.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) c.classList.add('in'); }); }, 1500);
 })();
 </script>
 </body>
